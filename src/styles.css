@@ -28,3 +28,12 @@
 
 @media(max-width:800px){.contact-channels{grid-template-columns:1fr;gap:0;margin-top:38px}.contact-method{padding-block:19px;grid-template-columns:90px minmax(0,1fr) 20px;align-items:center;gap:16px}.contact-method strong{grid-column:2;grid-row:1;font-size:14px}.contact-method svg{grid-column:3;grid-row:1;margin:0}.personal>.container{width:calc(100% - 48px)}}
 @media(max-width:600px){.personal{width:calc(100% - 24px);border-radius:20px}.personal>.container{width:calc(100% - 32px)}.personal-heading .handwriting{margin-top:16px}.photo-album{padding-inline:10px;gap:30px}.personal-caption h2{font-size:34px}.contact-heading{align-items:flex-start}.contact h2{font-size:clamp(32px,8.3vw,46px);line-height:1.12}.contact-circle{display:none}.contact-links{gap:24px}.contact-channels{margin-top:34px}.contact-method{grid-template-columns:minmax(0,1fr) 20px;gap:8px 14px;padding-block:20px}.contact-method>span{grid-column:1;grid-row:1;font-size:11px}.contact-method strong{grid-column:1;grid-row:2;font-size:14px}.contact-method svg{grid-column:2;grid-row:2}.hero-bottom>span{max-width:190px}.site-header nav a{min-height:44px}.hero-photo .photo-note{bottom:20px;right:18px;background:#faf8f3db;padding:6px 10px;border-radius:7px;transform:rotate(-4deg);font-size:12px}}
+
+/* Let the beach background reach the viewport edge on wider screens. */
+@media screen and (min-width:601px){
+  .hero-photo{right:calc((100% - 100vw)/2);width:calc(60% + (100vw - 100%)/2);border-radius:0}
+  .hero-photo img{clip-path:none;transform:scale(1.004);mask-image:linear-gradient(to right,transparent 0%,#000 24%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 82%,transparent 100%)}
+  .photo-note{right:max(30px,calc((100vw - 1240px)/2))}
+}
+@media screen and (min-width:601px) and (max-width:1100px){.hero-photo{width:calc(65% + (100vw - 100%)/2)}}
+@media screen and (min-width:601px) and (max-width:800px){.hero-photo{width:calc(69% + (100vw - 100%)/2)}}
