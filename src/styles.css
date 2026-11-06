@@ -32,7 +32,7 @@
 /* Let the beach background reach the viewport edge on wider screens. */
 @media screen and (min-width:601px){
   .hero-photo{right:calc((100% - 100vw)/2);width:calc(60% + (100vw - 100%)/2);border-radius:0}
-  .hero-photo img{clip-path:none;transform:scale(1.004);mask-image:linear-gradient(to right,transparent 0%,#000 24%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 82%,transparent 100%)}
+  .hero-photo img{clip-path:none;mask-image:linear-gradient(to right,transparent 0%,#000 24%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 82%,transparent 100%)}
   .photo-note{right:max(30px,calc((100vw - 1240px)/2))}
 }
 @media screen and (min-width:601px) and (max-width:1100px){.hero-photo{width:calc(65% + (100vw - 100%)/2)}}

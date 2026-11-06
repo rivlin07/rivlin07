@@ -30,7 +30,7 @@ Output statis ada di `dist/`. Belum ada konfigurasi deployment atau GitHub Pages
 - `src/pages.mjs`: copy, konten proyek, template beranda dan studi kasus.
 - `src/styles.css`: tampilan desktop/mobile, fokus keyboard, reduced motion.
 - `src/app.js`: playback lima sampel RAJAGO, interval 1.300 ms.
-- `assets/photos/`: tiga foto asli dalam varian WebP 480 dan 960 px.
+- `assets/photos/`: tiga foto dengan salinan WebP lossless pada resolusi sumber, ditambah varian web lama. Hero selalu memakai salinan lossless; foto album memakai srcset responsif. Foto pantai sumber berukuran 854 × 1280 px, sehingga ketajaman di layar besar masih dibatasi sumber.
 - `assets/fonts/`: DM Sans disimpan lokal, dengan lisensi OFL.
 - `scripts/build.mjs`: membangun empat halaman dan halaman 404.
 - `scripts/dev.mjs`: server localhost dan rebuild.

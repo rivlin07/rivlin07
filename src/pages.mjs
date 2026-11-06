@@ -5,7 +5,15 @@ const instagram = 'https://www.instagram.com/rivaldolinogi/';
 const email = 'mailto:rivaldopieterlinogi@gmail.com';
 const arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg>';
 const right = '<svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 12h27M19 2l10 10-10 10" stroke="currentColor" stroke-width="1.5"/></svg>';
-const photo = (name, alt, cls = '', eager = false) => `<img class="${cls}" src="/assets/photos/${name}-960.webp" srcset="/assets/photos/${name}-480.webp 480w, /assets/photos/${name}-960.webp 960w" sizes="(max-width: 640px) 90vw, 48vw" width="${name.includes('batik') ? 960 : 854}" height="1280" alt="${alt}" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">`;
+const photo = (name, alt, cls = '', eager = false) => {
+  const width = name.includes('batik') ? 960 : 854;
+  const sizes = eager
+    ? '(max-width: 600px) calc(100vw - 40px), (max-width: 800px) calc(69vw - 9px), (max-width: 1100px) calc(65vw - 11px), (max-width: 1352px) calc(60vw - 11px), calc(50vw + 124px)'
+    : '(max-width: 600px) calc(100vw - 110px), (max-width: 800px) 40vw, 360px';
+  // Keep every available source pixel for the large portrait; do not enlarge it during export.
+  const srcset = eager ? '' : ` srcset="/assets/photos/${name}-480.webp 480w, /assets/photos/${name}-original.webp ${width}w" sizes="${sizes}"`;
+  return `<img class="${cls}" src="/assets/photos/${name}-original.webp"${srcset} width="${width}" height="1280" alt="${alt}" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">`;
+};
 export const projects = [
   { slug: 'rajago', number: '01', name: 'RAJAGO', label: 'Armada & telemetri', description: 'Ke mana truknya jalan, di mana ia berhenti.', tags: ['IoT', 'Laravel', 'React'], title: 'Satu perjalanan.\nLima titik cerita.', intro: 'Untuk tim di lapangan, titik di peta baru berguna kalau ada ceritanya. RAJAGO membantu membaca posisi dan riwayat perjalanan armada.', question: '“Truk ini sudah sampai area muat belum?”', problem: 'Tim armada perlu melihat posisi unit dan menelusuri perjalanannya. Riwayat GPS memberi konteks: kapan unit bergerak, melambat, lalu berhenti.', tech: ['LILYGO', 'MQTT', 'Laravel', 'WebSocket', 'React / Leaflet'] },
   { slug: 'erp-mining', number: '02', name: 'ERP Mining', label: 'Plant & Maintenance', description: 'Dari laporan kerusakan sampai alat siap kerja lagi.', tags: ['Work order', 'Operasional'], title: 'Alat rusak.\nLangkah berikutnya?', intro: 'Perbaikan alat melibatkan mekanik, persetujuan, dan kadang stok gudang. Satu work order menyambungkan pekerjaan mereka.', question: '“Bisa langsung diperbaiki, atau perlu suku cadang?”', problem: 'Mekanik perlu alur yang jelas setelah menemukan kerusakan. Kalau suku cadang dibutuhkan, permintaan dan pengeluaran material ikut menjadi bagian dari riwayat pekerjaan.', tech: ['Work order', 'Material request', 'Persetujuan', 'Gudang'] },
