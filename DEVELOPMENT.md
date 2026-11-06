@@ -1,0 +1,48 @@
+# MyPortof — local development
+
+Portofolio personal Rivaldo Pieter Linogi. HTML diprerender saat build, CSS responsif, dan JavaScript hanya untuk playback RAJAGO. Tidak membutuhkan dependency npm tambahan.
+
+## Menjalankan
+
+Butuh Node.js 20 atau lebih baru.
+
+```sh
+npm run dev
+```
+
+Default: http://localhost:3000. Jika port dipakai aplikasi lain:
+
+```sh
+PORT=3007 npm run dev
+```
+
+Server hanya mendengarkan loopback lokal. Perubahan `src/` dan `assets/` otomatis membangun ulang `dist/`; refresh browser untuk melihat hasilnya.
+
+```sh
+npm run build
+node scripts/check.mjs
+```
+
+Output statis ada di `dist/`. Belum ada konfigurasi deployment atau GitHub Pages.
+
+## Struktur
+
+- `src/pages.mjs`: copy, konten proyek, template beranda dan studi kasus.
+- `src/styles.css`: tampilan desktop/mobile, fokus keyboard, reduced motion.
+- `src/app.js`: playback lima sampel RAJAGO, interval 1.300 ms.
+- `assets/photos/`: tiga foto asli dalam varian WebP 480 dan 960 px.
+- `assets/fonts/`: DM Sans disimpan lokal, dengan lisensi OFL.
+- `scripts/build.mjs`: membangun empat halaman dan halaman 404.
+- `scripts/dev.mjs`: server localhost dan rebuild.
+
+## Batas konten
+
+Gunakan PRD Markdown v1.1 sebagai acuan isi. PRD dan mockup tetap lokal karena memuat catatan editorial dan tautan bahan sumber. README profil GitHub serta workflow yang sudah ada dipertahankan.
+
+Demo menggunakan data fiktif. ERP Mining dan SIRAJA EDMS menampilkan alur statis; satu demo interaktif MVP adalah RAJAGO. Halaman studi kasus menjelaskan bahwa rincian kontribusi individu masih dilengkapi. Jangan menambahkan metrik bisnis, tanggal mulai jabatan aktif, atau klaim kontribusi tanpa konfirmasi Rivaldo.
+
+## Verifikasi
+
+`node scripts/check.mjs` memeriksa halaman hasil build, tautan internal, ketersediaan aset, dan perilaku inti playback (seek, putar/jeda, reset, akhir rute, dan pause saat halaman tersembunyi).
+
+Pemeriksaan target performa mobile 4G dan usability lima orang pada PRD tetap diperlukan sebelum rilis publik.

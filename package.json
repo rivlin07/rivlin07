@@ -1,0 +1,13 @@
+{
+  "name": "myportof-rivaldo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portofolio personal Rivaldo Pieter Linogi",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+output/
+.playwright-cli/
+.DS_Store
+PRD_MyPortof_Rivaldo.md
+PRD_MyPortof_Rivaldo.html
+generated_images/
