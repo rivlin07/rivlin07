@@ -54,3 +54,12 @@ Simkop, Timesheet, Gatepass, dan OJS Manufacturing ditambahkan atas permintaan R
 ## Deployment hosting statis
 
 Upload isi `dist/`, termasuk `.htaccess`, ke document root domain yang dituju. Semua studi kasus merupakan direktori dengan `index.html` sendiri sehingga tidak membutuhkan Node.js di server. Sebelum mengganti file website yang sudah ada, periksa document root dan simpan backup di luar direktori publik. Kredensial SSH tidak disimpan dalam repo.
+
+## Production
+
+- URL publik: https://rivaldolinogi.tech/
+- Deployment pertama: 6 November 2026, dari source commit `15a4f13`.
+- Release hosting: `20261106-15a4f13` di direktori privat `.myportof/releases/`.
+- Backup sebelum deployment: `.myportof/backups/20261106-15a4f13-before.tar.gz`, di luar document root.
+- Setelah upload, halaman utama, tujuh studi kasus, CSS, JavaScript, font, foto hero, dan respons 404 sudah diperiksa lewat HTTPS. Foto, layout HP, serta seek/putar/selesai/reset RAJAGO juga sudah diuji di browser publik.
+- Hosting dapat menampilkan pemeriksaan browser otomatis pada kunjungan pertama; pada pengujian, pemeriksaan selesai otomatis dan portofolio termuat.
