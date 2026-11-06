@@ -15,6 +15,6 @@ export async function build() {
     await writeFile(path.join(dir, 'index.html'), caseStudy(project));
   }
   await writeFile(path.join(out, '404.html'), notFound());
-  console.log('Built homepage + 3 case studies → dist/');
+  console.log(`Built homepage + ${projects.length} case studies → dist/`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) await build();

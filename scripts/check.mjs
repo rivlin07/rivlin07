@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import vm from 'node:vm';
 import path from 'node:path';
 const root = path.resolve('dist');
-const routes = ['/', '/proyek/rajago', '/proyek/erp-mining', '/proyek/siraja-edms'];
+const routes = ['/', '/proyek/rajago', '/proyek/erp-mining', '/proyek/siraja-edms', '/proyek/simkop', '/proyek/timesheet', '/proyek/gatepass', '/proyek/ojs-manufacturing'];
 for (const route of routes) {
   const html = await readFile(path.join(root, route, 'index.html'), 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${route}: one h1`);
@@ -47,4 +47,4 @@ click('[data-play]'); readout('08.00','0 km/j','46 164');
 click('[data-reset]'); assert.equal(tick,null);readout('08.00','0 km/j','46 164');
 click('[data-play]');context.document.hidden=true;documentEvents.visibilitychange();assert.equal(tick,null);
 seek(4);click('[data-reset]');readout('08.00','0 km/j','46 164');
-console.log('PASS: 4 routes, internal links/assets, no-JS fallback, playback/seek/pause/end/replay/reset/visibility.');
+console.log('PASS: 8 routes, internal links/assets, no-JS fallback, playback/seek/pause/end/replay/reset/visibility.');
