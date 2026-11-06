@@ -23,7 +23,7 @@ npm run build
 node scripts/check.mjs
 ```
 
-Output statis ada di `dist/`. Belum ada konfigurasi deployment atau GitHub Pages.
+Output statis ada di `dist/`. Output menyertakan `.htaccess` untuk hosting Apache/LiteSpeed: `index.html` sebagai halaman awal dan `404.html` sebagai halaman tidak ditemukan. Belum ada konfigurasi GitHub Pages.
 
 ## Struktur
 
@@ -50,3 +50,7 @@ Pemeriksaan target performa mobile 4G dan usability lima orang pada PRD tetap di
 ## Penambahan karya
 
 Simkop, Timesheet, Gatepass, dan OJS Manufacturing ditambahkan atas permintaan Rivaldo. Ringkasan berasal dari modul dan dokumentasi repo lokal. Jangan menyalin kode privat, alamat layanan internal, data operasional, kredensial, atau rincian konfigurasi ke portofolio. Contoh proses memakai data fiktif; daftar fitur PRD OJS yang belum terverifikasi tidak dipresentasikan sebagai fitur selesai.
+
+## Deployment hosting statis
+
+Upload isi `dist/`, termasuk `.htaccess`, ke document root domain yang dituju. Semua studi kasus merupakan direktori dengan `index.html` sendiri sehingga tidak membutuhkan Node.js di server. Sebelum mengganti file website yang sudah ada, periksa document root dan simpan backup di luar direktori publik. Kredensial SSH tidak disimpan dalam repo.
